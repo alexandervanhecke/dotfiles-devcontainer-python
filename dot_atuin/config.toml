@@ -29,12 +29,16 @@ dialect = "us"
 update_check = false
 
 ## address of the sync server
-# sync_address = "https://api.atuin.sh"
+## the self-hosted server on the host (~/atuin-server), on the docker0 bridge
+sync_address = "http://172.17.0.1:8888"
+
+## sync automatically
+auto_sync = true
 
 ## how often to sync history. note that this is only triggered when a command
 ## is ran, so sync intervals may well be longer
 ## set it to 0 to sync after every command
-# sync_frequency = "10m"
+sync_frequency = "1m"
 
 ## which search mode to use
 ## possible values: prefix, fulltext, fuzzy, skim
@@ -209,12 +213,6 @@ keymap_mode = "vim-insert"
 [keys]
 # Defaults to true. If disabled, using the up/down key won't exit the TUI when scrolled past the first/last entry.
 # scroll_exits = true
-
-[sync]
-# Enable sync v2 by default
-# This ensures that sync v2 is enabled for new installs only
-# In a later release it will become the default across the board
-records = true
 
 [preview]
 ## which preview strategy to use to calculate the preview height (respects max_preview_height).
