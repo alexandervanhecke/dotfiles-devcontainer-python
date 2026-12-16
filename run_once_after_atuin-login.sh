@@ -19,6 +19,9 @@ fi
 export ATUIN_PASSWORD ATUIN_ENCRYPTION_KEY
 
 if "$ATUIN" login -u "$ATUIN_USERNAME" && "$ATUIN" sync; then
+  # A daemon started before the login still holds the old key and no session:
+  # stop it, so the next command autostarts one with the account key.
+  "$ATUIN" daemon stop >/dev/null 2>&1 || true
   echo "atuin: logged in as $ATUIN_USERNAME and synced"
 else
   echo "WARNING: atuin login or sync failed; is the server in ~/atuin-server running on the host?" >&2
