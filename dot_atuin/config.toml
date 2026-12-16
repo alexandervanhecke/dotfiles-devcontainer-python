@@ -224,10 +224,14 @@ keymap_mode = "vim-insert"
 
 [daemon]
 ## Enables using the daemon to sync. Requires the daemon to be running in the background. Start it with `atuin daemon`
-# enabled = false
+## On: syncs in the background, so history from other machines shows up within ~2 minutes
+enabled = true
+
+## Start the daemon automatically from the shell when it is not running
+autostart = true
 
 ## How often the daemon should sync in seconds
-# sync_frequency = 300
+sync_frequency = 60
 
 ## The path to the unix socket used by the daemon (on unix systems)
 ## linux/mac: ~/.local/share/atuin/atuin.sock
