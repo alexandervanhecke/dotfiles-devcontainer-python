@@ -21,6 +21,10 @@ if status is-interactive
     fish_vi_key_bindings
 end
 
+# no desktop environment: xdg-open goes straight to $BROWSER (open-url, set in the
+# base image) instead of first probing X with xprop, which is slow over X forwarding
+set -gx XDG_CURRENT_DESKTOP X-Generic
+
 # >>> coursier install directory >>>
 set -gx PATH "$PATH:/home/vscode/.local/share/coursier/bin"
 # <<< coursier install directory <<<
