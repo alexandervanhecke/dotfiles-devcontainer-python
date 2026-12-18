@@ -14,6 +14,7 @@ if status is-interactive
     bind -M insert \cr _atuin_search
     alias ldd=lazydocker
     alias lg=lazygit
+    alias lgl=lazyglab
     alias n=nnn
     export PATH="/usr/local/bin:$PATH"
     export LANG=en_US.UTF-8
