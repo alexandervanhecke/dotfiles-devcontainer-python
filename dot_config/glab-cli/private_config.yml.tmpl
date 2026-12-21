@@ -153,7 +153,7 @@ hosts:
     #     #   valueFromEnv: MY_SECRET_VALUE
     #     custom_headers: []
     gitlab.collab.mow.vlaanderen.be:
-	token: {{- secret "get" "glab.token" }}
+        token: {{ secret "get" "glab.token" }}
         container_registry_domains: gitlab.collab.mow.vlaanderen.be,gitlab.collab.mow.vlaanderen.be:443,registry.gitlab.collab.mow.vlaanderen.be
         api_host: gitlab.collab.mow.vlaanderen.be/gitlab
         api_protocol: https
