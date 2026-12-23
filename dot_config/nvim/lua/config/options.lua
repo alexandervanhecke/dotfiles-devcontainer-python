@@ -5,3 +5,4 @@ vim.opt.swapfile = false
 vim.g.lazyvim_animations = false
 vim.g.lazyvim_indentline = false
 vim.opt.relativenumber = false
+vim.g.root_spec = { { ".git" }, "cwd" }
